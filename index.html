@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Madathiparampil · Data Analyst</title>
+<meta name="description" content="Paul Madathiparampil: data analyst working on AI model evaluation, financial and master data, Python and SQL. Projects: reasoning benchmarks, EGO STRIKE, De-identification Toolkit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a filing-ledger page. Narrow reading column, task "filings" stacked
+   like EDGAR entries, monospace for every figure that came from a source document. */
+:root {
+  --paper: #f5f6f4;
+  --sheet: #ffffff;
+  --ink: #16212b;
+  --muted: #5a6670;
+  --rule: #d5dbde;
+  --accent: #0d5a86;
+  --accent-soft: #e3eef5;
+  --fail: #9a3b12;
+  --fail-soft: #f8e9e0;
+  --pass: #276245;
+  --pass-soft: #e2f0e7;
+  --wip: #6b5a10;
+  --wip-soft: #f3eed6;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161b; --sheet: #172028; --ink: #e4e9ec; --muted: #9aa7b0;
+    --rule: #2c3842; --accent: #6fb3dd; --accent-soft: #19303f;
+    --fail: #f0a07a; --fail-soft: #3a2219; --pass: #8fd0aa; --pass-soft: #1b3326;
+    --wip: #e2cf7a; --wip-soft: #33301a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161b; --sheet: #172028; --ink: #e4e9ec; --muted: #9aa7b0;
+  --rule: #2c3842; --accent: #6fb3dd; --accent-soft: #19303f;
+  --fail: #f0a07a; --fail-soft: #3a2219; --pass: #8fd0aa; --pass-soft: #1b3326;
+  --wip: #e2cf7a; --wip-soft: #33301a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.read { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Header */
+header.top { border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.top .wrap { padding-top: 48px; padding-bottom: 36px; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 4px;
+  text-decoration: none; color: var(--ink); background: var(--paper); font-size: 0.92rem; font-weight: 500;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--sheet); }
+.btn:hover { border-color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+.facts div { padding: 12px 14px; border-right: 1px solid var(--rule); }
+.facts div:last-child { border-right: 0; }
+.facts b { display: block; font-family: var(--mono); font-size: 1.25rem; font-weight: 500; }
+.facts span { font-size: 0.82rem; color: var(--muted); }
+
+.scope { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
+.scope-main { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.scope-sub { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+/* Sections */
+section { padding: 48px 0 8px; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 22px; }
+.sec-head p { color: var(--muted); }
+
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.method div { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.method .step { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
+.method h3 { font-size: 1.08rem; font-family: var(--body); font-weight: 600; }
+.method p { font-size: 0.92rem; color: var(--muted); }
+
+/* Task index */
+.index { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--sheet); }
+.index th, .index td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.index th { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+
+/* Task cards */
+.task { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 4px; padding: 22px 22px 18px; display: grid; gap: 14px; margin-bottom: 22px; scroll-margin-top: 16px; }
+.task-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline; }
+.task-id { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--mono); font-size: 0.74rem; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
+.pill { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.fail { background: var(--fail-soft); color: var(--fail); }
+.pill.pass { background: var(--pass-soft); color: var(--pass); }
+.pill.wip { background: var(--wip-soft); color: var(--wip); }
+.task .summary { max-width: 70ch; }
+.hard { display: grid; gap: 6px; }
+.hard h4, details h4 { margin: 0; font-size: 0.78rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+.hard ul, details ul, details ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.answers { display: flex; flex-wrap: wrap; gap: 10px; }
+.answer { border: 1px solid var(--rule); border-radius: 4px; padding: 8px 12px; min-width: 150px; }
+.answer span { display: block; font-size: 0.76rem; color: var(--muted); }
+.answer b { font-family: var(--mono); font-weight: 500; font-size: 1.05rem; }
+.answer.miss { border-color: var(--fail); }
+.answer .model { font-size: 0.76rem; color: var(--fail); font-family: var(--mono); }
+.answer .model.ok { color: var(--pass); }
+
+details { border-top: 1px solid var(--rule); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; color: var(--accent); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+ "; font-family: var(--mono); }
+details[open] > summary::before { content: "\2212 "; }
+.detail-body { display: grid; gap: 14px; padding-top: 12px; font-size: 0.94rem; }
+.prompt { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; font-size: 0.92rem; max-width: 75ch; }
+.chain li { padding-left: 2px; }
+.chain .kind { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); margin-right: 6px; }
+table.rubric { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.rubric th, .rubric td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.rubric th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.rubric td.num, .rubric th.num { text-align: right; }
+.rubric tr.final td { font-weight: 600; }
+.graph { font-family: var(--mono); font-size: 0.8rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; overflow-x: auto; white-space: pre; line-height: 1.55; }
+
+/* Toolkit */
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.tool { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.tool h3 { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; }
+.tool p { font-size: 0.9rem; }
+.tool .decision { font-size: 0.86rem; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px; }
+.tool .used { font-size: 0.78rem; font-family: var(--mono); color: var(--muted); }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.skills div { display: grid; gap: 4px; }
+.skills h3 { font-family: var(--body); font-size: 0.95rem; font-weight: 600; }
+.skills p { font-size: 0.9rem; color: var(--muted); }
+
+footer { margin-top: 56px; border-top: 1px solid var(--rule); background: var(--sheet); }
+footer .wrap { padding-top: 28px; padding-bottom: 36px; display: grid; gap: 10px; }
+.note { font-size: 0.84rem; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .task { padding: 16px 14px; }
+  .facts div { border-right: 0; border-bottom: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+/* home page */
+.points { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 0.95rem; }
+.task .links { margin-top: 2px; }
+.task h3 { font-size: 1.45rem; }
+</style>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Data Analyst · Quantitative Analysis · Financial &amp; Enterprise Data · AI Model Evaluation</p>
+    <h1>Paul Madathiparampil</h1>
+    <p class="lede read">Data analyst with 5+ years of experience in data management, financial analysis and process improvement for Fortune 500 and global enterprises including Deere, Syngenta and SAP. I turn messy, multi-source data into reliable analysis, and now apply that to AI model training and evaluation: designing reasoning benchmarks and privacy-focused training data for frontier AI models.</p>
+    <div class="links">
+      <a class="btn primary" href="#projects">Projects</a>
+      <a class="btn" href="Paul_Madathiparampil_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/paul-m-48a9b1269/">LinkedIn</a>
+      <a class="btn" href="https://github.com/pmadathiparampil">GitHub</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="projects">
+  <div class="sec-head">
+    <h2>Projects</h2>
+    <p class="read">Three projects, each built end to end: the data work, the code and the checks that prove the results.</p>
+  </div>
+
+  <article class="task">
+    <div class="task-head">
+      <div><p class="task-id">LLM EVALUATION · 2025 – PRESENT</p><h3>Reasoning Benchmark Portfolio</h3></div>
+    </div>
+    <p class="summary">Multi-hop reasoning tasks built from SEC EDGAR filings and FRED data that frontier models get wrong, each with a golden trajectory, a reasoning graph, a weighted rubric and a review of where the model failed.</p>
+    <ul class="points">
+      <li>Tasks that trace a company across a 1999 merger, aggregate split holdings across 17,000+ row tables and link affiliated SEC registrants</li>
+      <li>A Python parser for every source format, reconciled against each filing's own totals before an answer goes in the key</li>
+      <li>Rubrics that weight intermediate steps, so a lucky final number without the right inputs still loses credit</li>
+    </ul>
+    <div class="chips"><span class="chip">Python</span><span class="chip">BeautifulSoup</span><span class="chip">regex</span><span class="chip">SEC EDGAR</span><span class="chip">FRED</span><span class="chip">Rubric design</span></div>
+    <div class="links"><a class="btn primary" href="reasoning-benchmark/">View project →</a><a class="btn" href="https://github.com/pmadathiparampil/reasoning-benchmark">Code</a></div>
+  </article>
+
+  <article class="task">
+    <div class="task-head">
+      <div><p class="task-id">TRADING RESEARCH PLATFORM · 2026 – PRESENT</p><h3>EGO STRIKE</h3></div>
+    </div>
+    <p class="summary">A real-time trading-research platform (~37,000 lines of Python) that streams stock, options, index, futures and crypto data, scores setups with a −100 to +100 conviction score, and tests every alert rule against data instead of trusting it.</p>
+    <ul class="points">
+      <li>Event-driven backtesting with no lookahead: ~7,000 signals across rally, flat and decline markets, keeping a rule change only if it helped in all three</li>
+      <li>High-confidence signals with the EGO score at 50 or above were profitable in all three market regimes in backtests</li>
+      <li>Multi-process architecture, options analytics built from raw chains, and a scorecard that re-tests every rule as new data arrives</li>
+    </ul>
+    <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">PySide6</span><span class="chip">multiprocessing</span><span class="chip">Backtesting</span><span class="chip">Options analytics</span></div>
+    <div class="links"><a class="btn primary" href="ego-strike/">View project →</a></div>
+  </article>
+
+  <article class="task">
+    <div class="task-head">
+      <div><p class="task-id">DATA PRIVACY · 2026</p><h3>De-identification Toolkit</h3></div>
+    </div>
+    <p class="summary">Offline tools for reviewing and auditing anonymized data, built so sensitive text never leaves the machine.</p>
+    <ul class="points">
+      <li>A policy-driven QA checker (~1,500 lines) that flags leaks, over-transformation, broken formats and inconsistent replacements, with an HTML audit report</li>
+      <li>Covers government and financial IDs, credentials and tokens, email headers, coordinates, postal codes and CSV/TSV data</li>
+      <li>A local 200-language translator (Meta's NLLB-200) and a browser-based Base64 decoder for inspecting documents without online services</li>
+    </ul>
+    <div class="chips"><span class="chip">Python</span><span class="chip">difflib</span><span class="chip">regex</span><span class="chip">Hugging Face Transformers</span><span class="chip">PII/BII</span><span class="chip">Data quality</span></div>
+    <div class="links"><a class="btn primary" href="https://github.com/pmadathiparampil/de-identification-toolkit">View project →</a></div>
+  </article>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><h2>Skills</h2></div>
+  <div class="skills">
+    <div><h3>AI model evaluation</h3><p>Multi-hop reasoning task design, golden trajectories and rubrics, prompt engineering, model failure analysis, privacy-focused training data.</p></div>
+    <div><h3>Data analysis</h3><p>Exploratory and financial analysis, backtesting, statistical testing, time-series analysis, scenario planning.</p></div>
+    <div><h3>Data management</h3><p>ETL, data cleansing, validation and mapping, master data management (customer, vendor, material), data quality and cross-system integration.</p></div>
+    <div><h3>Tools</h3><p>SQL, Python (pandas, NumPy, scikit-learn), Power BI, Excel (VBA, Power Query), SAP (MDM, MM), Salesforce, Apptio TBM.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:pmadathiparampil@gmail.com" class="mono">pmadathiparampil@gmail.com</a> · <a href="https://www.linkedin.com/in/paul-m-48a9b1269/">LinkedIn</a> · <a href="https://github.com/pmadathiparampil">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
