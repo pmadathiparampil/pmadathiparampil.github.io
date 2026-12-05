@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paul Madathiparampil · Data Analyst</title>
-<meta name="description" content="Paul Madathiparampil: data analyst working on AI model evaluation, financial and master data, Python and SQL. Projects: reasoning benchmarks, EGO STRIKE, De-identification Toolkit.">
+<title>Paul Madathiparampil · Data Science</title>
+<meta name="description" content="Paul Madathiparampil: data science, predictive modeling and backtesting on financial data, and AI model evaluation in Python and SQL. Projects: EGO STRIKE, reasoning benchmarks, De-identification Toolkit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -175,9 +175,9 @@ html { scroll-behavior: smooth; }
 
 <header class="top">
   <div class="wrap">
-    <p class="eyebrow">Data Analyst · Quantitative Analysis · Financial &amp; Enterprise Data · AI Model Evaluation</p>
+    <p class="eyebrow">Data Science · Predictive Modeling &amp; Backtesting · Financial Data · AI Model Evaluation</p>
     <h1>Paul Madathiparampil</h1>
-    <p class="lede read">Data analyst with 5+ years of experience in data management, financial analysis and process improvement for Fortune 500 and global enterprises including Deere, Syngenta and SAP. I turn messy, multi-source data into reliable analysis, and now apply that to AI model training and evaluation: designing reasoning benchmarks and privacy-focused training data for frontier AI models.</p>
+    <p class="lede read">I build end-to-end data science workflows: pulling messy data from APIs, filings and raw files, cleaning and validating it, and turning it into analysis, models and backtests I can defend. I built a real-time trading-research platform for signal analysis, backtesting and predictive modeling across ~15,500 labeled signals. I also build benchmarks that expose reasoning failures in frontier AI models, and tools for auditing de-identified data. Five years of enterprise data work at Deere, Syngenta and SAP taught me to check the data before trusting the model.</p>
     <div class="links">
       <a class="btn primary" href="#projects">Projects</a>
       <a class="btn" href="Paul_Madathiparampil_Resume.pdf">Resume (PDF)</a>
@@ -193,12 +193,27 @@ html { scroll-behavior: smooth; }
 <section id="projects">
   <div class="sec-head">
     <h2>Projects</h2>
-    <p class="read">Three projects, each built end to end: the data work, the code and the checks that prove the results.</p>
+    <p class="read">Three projects, each built end to end: data acquisition, analysis, code, and the validation that proves the results.</p>
   </div>
 
   <article class="task">
     <div class="task-head">
-      <div><p class="task-id">LLM EVALUATION · 2025 – PRESENT</p><h3>Reasoning Benchmark Portfolio</h3></div>
+      <div><p class="task-id">TRADING RESEARCH PLATFORM · 2026 – PRESENT</p><h3>EGO STRIKE</h3></div>
+    </div>
+    <p class="summary">A real-time trading-research platform (~37,000 lines of Python) that streams stock, options, index, futures and crypto data, scores setups with a −100 to +100 conviction score, and tests every alert rule against data instead of trusting it.</p>
+    <ul class="points">
+      <li>Event-driven backtesting with no lookahead; ~15,500 live and backtested signals labeled with outcomes from 1 minute to 5 days, plus ~190 context fields each</li>
+      <li>Found that alignment with the day's trend mattered more than any single signal (74% vs 29% directional accuracy at 1 hour), and redesigned alerting around it</li>
+      <li>Ridge logistic regression built from scratch in NumPy, with time-based holdout validation, leakage-feature removal, and champion–challenger retraining that only promotes a model that beats the current one on unseen data</li>
+      <li>Signals with an EGO score of 50 or above were profitable in bullish, neutral and bearish markets in backtests</li>
+    </ul>
+    <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">PySide6</span><span class="chip">multiprocessing</span><span class="chip">Backtesting</span><span class="chip">Logistic regression</span><span class="chip">Time-series validation</span><span class="chip">Feature engineering</span><span class="chip">Options analytics</span></div>
+    <div class="links"><a class="btn primary" href="ego-strike/">View project →</a></div>
+  </article>
+
+  <article class="task">
+    <div class="task-head">
+      <div><p class="task-id">LLM EVALUATION · 2025 – 2026</p><h3>Reasoning Benchmark Portfolio</h3></div>
     </div>
     <p class="summary">Multi-hop reasoning tasks built from SEC EDGAR filings and FRED data that frontier models get wrong, each with a golden trajectory, a reasoning graph, a weighted rubric and a review of where the model failed.</p>
     <ul class="points">
@@ -208,20 +223,6 @@ html { scroll-behavior: smooth; }
     </ul>
     <div class="chips"><span class="chip">Python</span><span class="chip">BeautifulSoup</span><span class="chip">regex</span><span class="chip">SEC EDGAR</span><span class="chip">FRED</span><span class="chip">Rubric design</span></div>
     <div class="links"><a class="btn primary" href="reasoning-benchmark/">View project →</a><a class="btn" href="https://github.com/pmadathiparampil/reasoning-benchmark">Code</a></div>
-  </article>
-
-  <article class="task">
-    <div class="task-head">
-      <div><p class="task-id">TRADING RESEARCH PLATFORM · 2026 – PRESENT</p><h3>EGO STRIKE</h3></div>
-    </div>
-    <p class="summary">A real-time trading-research platform (~37,000 lines of Python) that streams stock, options, index, futures and crypto data, scores setups with a −100 to +100 conviction score, and tests every alert rule against data instead of trusting it.</p>
-    <ul class="points">
-      <li>Event-driven backtesting with no lookahead: ~7,000 signals across rally, flat and decline markets, keeping a rule change only if it helped in all three</li>
-      <li>High-confidence signals with the EGO score at 50 or above were profitable in all three market regimes in backtests</li>
-      <li>Multi-process architecture, options analytics built from raw chains, and a scorecard that re-tests every rule as new data arrives</li>
-    </ul>
-    <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">PySide6</span><span class="chip">multiprocessing</span><span class="chip">Backtesting</span><span class="chip">Options analytics</span></div>
-    <div class="links"><a class="btn primary" href="ego-strike/">View project →</a></div>
   </article>
 
   <article class="task">
@@ -243,9 +244,9 @@ html { scroll-behavior: smooth; }
   <div class="sec-head"><h2>Skills</h2></div>
   <div class="skills">
     <div><h3>AI model evaluation</h3><p>Multi-hop reasoning task design, golden trajectories and rubrics, prompt engineering, model failure analysis, privacy-focused training data.</p></div>
-    <div><h3>Data analysis</h3><p>Exploratory and financial analysis, backtesting, statistical testing, time-series analysis, scenario planning.</p></div>
+    <div><h3>Modeling &amp; analysis</h3><p>Predictive modeling (logistic regression), time-based validation and leakage checks, backtesting, feature engineering, statistical testing (confidence intervals, cointegration), time-series analysis.</p></div>
     <div><h3>Data management</h3><p>ETL, data cleansing, validation and mapping, master data management (customer, vendor, material), data quality and cross-system integration.</p></div>
-    <div><h3>Tools</h3><p>SQL, Python (pandas, NumPy, scikit-learn), Power BI, Excel (VBA, Power Query), SAP (MDM, MM), Salesforce, Apptio TBM.</p></div>
+    <div><h3>Tools</h3><p>SQL, Python (pandas, NumPy, scikit-learn, PyTorch, Hugging Face Transformers), Power BI, Excel (VBA, Power Query), SAP (MDM, MM), Salesforce, Apptio TBM.</p></div>
   </div>
 </section>
 
